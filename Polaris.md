@@ -9,3 +9,6 @@ Communication channel: Discord
 2. Design
 3. Implement
 4. Refactor
+
+### Agile
+- Commit frequently. Don't worry about incomplete code (incomplete != bad quality). What is benefit of commit frequently? Faster feedback loop, avoid re-development if there is confusion, misunderstanding.
