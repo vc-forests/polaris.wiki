@@ -2,7 +2,7 @@
 1. Install NGINX
 2. Deactivate virtual host
 `sudo unlink /etc/nginx/sites-enabled/default`
-3. Set your site's root directory. Avoid using default location like `/var/www/`, `/srv/`
+3. Set your site's root directory. Avoid using default location like `/var/www/`, `/srv/` \
 `sudo mkdir -p /var/www/example.com/` \
 `sudo chmod 755 -R /var/www/example.com` - set full permission to owner and read, execute permission to groups and others \
 `sudo chown -R example_user:example_group /var/www/example.com` - Change owner/group of given file to a specific user and group.
