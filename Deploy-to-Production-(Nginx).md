@@ -20,8 +20,14 @@ server {
     server_name    example.com www.example.com;
     root           /var/www/example.com;
     index          index.html;
-    try_files $uri /index.html;
-
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    
+    location /map {
+        proxy_pass http://127.0.0.1:5000;
+        include proxy_params;
+    }
     gzip             on;
     gzip_comp_level  3;
     gzip_types       text/plain text/css application/javascript image/*;
@@ -30,7 +36,15 @@ server {
 7. Reload nginx
 `sudo nginx -s reload` \
 ### Nginx useful command:
+- `systemctl status nginx`
+- `sudo systemctl stop nginx`
+- `sudo systemctl start nginx`
+- `sudo systemctl restart nginx`
+- `sudo systemctl reload nginx`
+- `sudo systemctl disable nginx`
+- `sudo systemctl enable nginx`
 - `nginx -s reload`
 - `nginx -t`
 ### Sources:
+- [Install Nginx on Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-22-04)
 - [Deploying a React Application on Ubuntu 18.04](https://www.linode.com/docs/guides/how-to-deploy-a-react-app-on-ubuntu-18-04/)
